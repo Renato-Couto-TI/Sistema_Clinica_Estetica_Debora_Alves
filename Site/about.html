@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conheça a história e os valores do Débora Alves Centro Estética, especializado em tratamentos de beleza e bem-estar.">
+  <title>Sobre - Débora Alves Centro Estética</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Additional styles for about page */
+    .about-section {
+      padding: var(--spacing-xl) 0;
+    }
+    
+    .about-main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-lg);
+      align-items: center;
+    }
+    
+    .about-main-image {
+      height: 500px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    
+    .about-main-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-slow);
+    }
+    
+    .about-main-image:hover img {
+      transform: scale(1.05);
+    }
+    
+    .about-content h2 {
+      margin-bottom: var(--spacing-md);
+    }
+    
+    .about-content p {
+      margin-bottom: var(--spacing-md);
+      color: var(--text-light);
+    }
+    
+    .founder-profile {
+      display: flex;
+      align-items: center;
+      margin-top: var(--spacing-md);
+      padding-top: var(--spacing-md);
+      border-top: 1px solid var(--border);
+    }
+    
+    .founder-image {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin-right: var(--spacing-sm);
+    }
+    
+    .founder-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: var(--spacing-md);
+    }
+    
+    .value-card {
+      background-color: white;
+      padding: var(--spacing-md);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition-fast);
+    }
+    
+    .value-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .value-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background-color: var(--primary-light);
+      color: white;
+      margin-bottom: var(--spacing-sm);
+      font-size: 1.5rem;
+    }
+    
+    .space-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: var(--spacing-md);
+    }
+    
+    .space-gallery-item {
+      height: 300px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    
+    .space-gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-slow);
+    }
+    
+    .space-gallery-item:hover img {
+      transform: scale(1.1);
+    }
+    
+    .credentials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: var(--spacing-md);
+    }
+    
+    .credential-card {
+      background-color: white;
+      padding: var(--spacing-md);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+      transition: transform var(--transition-fast);
+    }
+    
+    .credential-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .credential-icon {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: var(--spacing-xs);
+    }
+    
+    .credential-card h3 {
+      margin-bottom: var(--spacing-xs);
+      font-size: 1.25rem;
+    }
+    
+    .credential-card p {
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .about-main-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .about-main-image {
+        height: 300px;
+        order: -1;
+        margin-bottom: var(--spacing-md);
+      }
+    }
+  </style>
+</head>
+<body>
+     <a href="https://wa.me/553798437455" class="whatsapp-float" target="_blank" title="Fale conosco no WhatsApp">
+       <i class="fab fa-whatsapp"></i>
+     </a>
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <a href="index.html">
+            <h1>Débora Alves<span>Centro Estética</span></h1>
+          </a>
+        </div>
+        <nav class="nav-menu">
+          <ul class="nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="active">Sobre</a></li>
+            <li><a href="procedures.html">Procedimentos</a></li>
+            <li><a href="contact.html">Contato</a></li>
+          </ul>
+            <a href="contact.html" class="schedule-btn">Agendar</a>
+        </nav>
+        <div class="mobile-menu-btn">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu">
+    <div class="mobile-menu-header">
+      <h2>Menu</h2>
+      <button class="close-menu-btn">&times;</button>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">Sobre</a></li>
+        <li><a href="procedures.html">Procedimentos</a></li>
+        <li><a href="contact.html">Contato</a></li>
+      </ul>
+      <button class="schedule-btn">Agendar</button>
+    </nav>
+  </div>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <h1>Sobre Nós</h1>
+        <p>Conheça a história e os valores do Débora Alves Centro Estética</p>
+      </div>
+    </section>
+
+
+    <section class="about-section">
+      <div class="container">
+        <div class="about-main-grid">
+          <div class="about-main-image">
+            <img src="images/about-main.jpg" alt="Profissional em procedimento estético">
+          </div>
+          <div class="about-content">
+            <h2>Nossa História</h2>
+            <p class="justificado">
+              Fundado em 2012 por Débora Alves, esteticista com formação internacional e mais de 13 anos de 
+              experiência no mercado de beleza, o Centro Estética nasceu com o propósito de oferecer 
+              tratamentos estéticos de excelência, aliando tecnologia de ponta e atendimento personalizado.
+            </p>
+            <p class="justificado">
+              Ao longo dos anos, nossa clínica se consolidou como referência em tratamentos faciais e corporais, 
+              sempre acompanhando as tendências e inovações do mercado de estética, mas sem perder o cuidado 
+              e a atenção individualizada que cada cliente merece.
+            </p>
+            <p class="justificado">
+              Hoje, contamos com uma equipe de profissionais altamente qualificados e equipamentos modernos 
+              para proporcionar resultados efetivos e duradouros em cada procedimento realizado.
+            </p>
+            
+            <div class="founder-profile">
+              <div class="founder-image">
+                <img src="images/founder.jpg" alt="Débora Alves">
+              </div>
+              <div>
+                <h3>Débora Alves</h3>
+                <p class="founder-title">Fundadora e Esteticista Chefe</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section" style="background-color: var(--secondary);">
+      <div class="container">
+        <div class="section-header">
+          <h2>Nossos Valores</h2>
+          <p>Princípios que norteiam nosso trabalho e compromisso com sua beleza e bem-estar</p>
+        </div>
+
+        <div class="values-grid">
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="fa-solid fa-award"></i>
+            </div>
+            <h3>Excelência</h3>
+            <p>Buscamos a excelência em cada detalhe, desde o atendimento até os resultados dos procedimentos.</p>
+          </div>
+
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="fa-solid fa-user-shield"></i>
+            </div>
+            <h3>Segurança</h3>
+            <p>Utilizamos protocolos seguros e equipamentos certificados para garantir sua saúde e bem-estar.</p>
+          </div>
+
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="fa-solid fa-check"></i>
+            </div>
+            <h3>Ética</h3>
+            <p>Trabalhamos com transparência e respeito, sempre colocando o cliente em primeiro lugar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Nosso Espaço</h2>
+          <p>Um ambiente confortável e acolhedor, pensado para proporcionar momentos de relaxamento e bem-estar</p>
+        </div>
+
+        <div class="space-gallery">
+          <div class="space-gallery-item">
+            <img src="images/space-1.jpeg" alt="Interior da clínica de estética">
+          </div>
+          <div class="space-gallery-item">
+            <img src="images/space-2.jpeg" alt="Sala de tratamento estético">
+          </div>
+          <div class="space-gallery-item">
+            <img src="images/space-3.jpeg" alt="Recepção da clínica">
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section" style="background-color: var(--accent);">
+      <div class="container">
+        <div class="section-header">
+          <h2>Por Que Nos Escolher</h2>
+        </div>
+        
+        <div class="credentials-grid">
+          <div class="credential-card">
+            <div class="credential-icon">
+              <i class="icon-award"></i>
+            </div>
+            <h3>Profissionais Certificados</h3>
+            <p>Equipe com formação especializada e constante atualização</p>
+          </div>
+
+          <div class="credential-card">
+            <div class="credential-icon">
+            </div>
+            <h3>Tecnologia Avançada</h3>
+            <p>Equipamentos modernos para resultados superiores</p>
+          </div>
+
+          <div class="credential-card">
+            <div class="credential-icon">
+            </div>
+            <h3>Atendimento Personalizado</h3>
+            <p>Protocolos adaptados às necessidades individuais</p>
+          </div>
+
+          <div class="credential-card">
+            <div class="credential-icon">
+            </div>
+            <h3>Satisfação Garantida</h3>
+            <p>Acompanhamento durante e após os tratamentos</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- About Section -->
+        <div class="footer-about">
+          <h3>Débora Alves</h3>
+          <p>Centro de estética especializado em tratamentos faciais e corporais, 
+              com foco na saúde e beleza da pele.</p>
+          <div class="social-icons">
+             <a href="https://www.instagram.com/esteticadebora.alves?igsh=MTFybml6Z3AwazdwbA==" target="_blank" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=100065215474255" target="_blank" class="social-icon"><i class="fa-brands fa-facebook"></i></a>
+          </div>
+        </div>
+        
+        <!-- Contact Info -->
+        <div class="footer-contact">
+          <h3>Contato</h3>
+          <ul>
+            <li>
+              <i class="icon-map-pin"></i>
+              <span>Dr. Newton Pires, 251<br>Centro, Formiga - MG</span>
+            </li>
+            <li>
+              <i class="icon-phone"></i>
+                <span>(37) 99843-7455</span>
+            </li>
+            <li>
+              <i class="icon-mail"></i>
+                <span>clinicadeboraalves@gmail.com</span>
+            </li>
+          </ul>
+        </div>
+        
+
+        <div class="footer-hours">
+          <h3>Horário de Funcionamento</h3>
+          <ul>
+            <li>
+              <i class="icon-clock"></i>
+              <div>
+                <p>Segunda a Sexta</p>
+                <p>9h às 19h</p>
+              </div>
+            </li>
+            <li>
+              <i class="icon-clock"></i>
+              <div>
+                <p>Sábados</p>
+                <p>9h às 15h</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">Sobre</a>
+          <a href="procedures.html">Procedimentos</a>
+          <a href="contact.html">Contato</a>
+        </div>
+        <p class="copyright">
+          &copy; <span id="current-year"></span> Débora Alves Centro Estética. Todos os direitos reservados.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

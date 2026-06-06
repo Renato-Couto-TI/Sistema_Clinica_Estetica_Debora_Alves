@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conheça os procedimentos estéticos oferecidos pela Débora Alves Centro Estética para cuidar da sua beleza e bem-estar.">
+  <title>Procedimentos - Débora Alves Centro Estética</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Additional styles for procedures page */
+    .procedures-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: var(--spacing-md);
+    }
+    
+    .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: var(--spacing-lg);
+      gap: var(--spacing-xs);
+    }
+    
+    .category-tab {
+      padding: 0.5rem 1.25rem;
+      background-color: var(--secondary);
+      border-radius: var(--radius-md);
+      font-weight: 500;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+    
+    .category-tab:hover {
+      background-color: var(--primary-light);
+      color: white;
+    }
+    
+    .category-tab.active {
+      background-color: var(--primary);
+      color: white;
+    }
+    
+    .service-card {
+      display: none;
+    }
+    
+    .service-card.visible {
+      display: block;
+    }
+    
+    .service-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-xl);
+    }
+    
+    .gallery-item {
+      height: 300px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--transition-slow);
+    }
+    
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+    
+    .gallery-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity var(--transition-fast);
+    }
+    
+    .gallery-item:hover .gallery-item-overlay {
+      opacity: 1;
+    }
+    
+    .gallery-item-overlay span {
+      color: white;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: var(--radius-sm);
+    }
+  </style>
+</head>
+<body>
+    <a href="https://wa.me/553798437455" class="whatsapp-float" target="_blank" title="Fale conosco no WhatsApp">
+      <i class="fab fa-whatsapp"></i>
+     </a>
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <a href="index.html">
+            <h1>Débora Alves<span>Centro Estética</span></h1>
+          </a>
+        </div>
+        <nav class="nav-menu">
+          <ul class="nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">Sobre</a></li>
+            <li><a href="procedures.html" class="active">Procedimentos</a></li>
+            <li><a href="contact.html">Contato</a></li>
+          </ul>
+          <a href="contact.html" class="schedule-btn">Agendar</a>
+        </nav>
+        <div class="mobile-menu-btn">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu">
+    <div class="mobile-menu-header">
+      <h2>Menu</h2>
+      <button class="close-menu-btn">&times;</button>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">Sobre</a></li>
+        <li><a href="procedures.html" class="active">Procedimentos</a></li>
+        <li><a href="contact.html">Contato</a></li>
+      </ul>
+      <button class="schedule-btn">Agendar</button>
+    </nav>
+  </div>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <h1>Nossos Procedimentos</h1>
+        <p>Conheça os tratamentos estéticos que oferecemos para cuidar da sua beleza e bem-estar</p>
+      </div>
+    </section>
+
+    <!-- Gallery Preview -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Galeria de Tratamentos</h2>
+          <p>Veja alguns dos resultados obtidos com nossos procedimentos estéticos</p>
+        </div>
+
+        <div class="service-gallery">
+          <div class="gallery-item">
+             <img src="images/service-1.jpeg" alt="Limpeza de Pele Profunda">
+            <div class="gallery-item-overlay">
+              <span>Limpeza de Pele</span>
+            </div>
+          </div>
+          <div class="gallery-item">
+             <img src="images/service-B.jpeg" alt="Tratamento Botox">
+            <div class="gallery-item-overlay">
+              <span>Botox</span>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="images/service-3.jpeg" alt="Massagem Modeladora">
+            <div class="gallery-item-overlay">
+              <span>Massagem Modeladora</span>
+            </div>
+          </div>
+          <div class="gallery-item">
+            <img src="images/service-5.jpeg" alt="Drenagem Linfática">v
+            <div class="gallery-item-overlay">
+              <span>Drenagem Linfática</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" style="background-color: var(--accent);">
+      <div class="container">
+        <div class="section-header">
+          <h2>Tratamentos Disponíveis</h2>
+          <p>Oferecemos uma variedade de procedimentos estéticos para atender às suas necessidades</p>
+        </div>
+
+        <div class="category-tabs">
+          <button class="category-tab active" data-category="all">Todos</button>
+          <button class="category-tab" data-category="facial">Tratamentos Faciais</button>
+          <button class="category-tab" data-category="body">Tratamentos Corporais</button>
+          <button class="category-tab" data-category="hair">Depilação</button>
+        </div>
+
+        <div class="procedures-grid">
+          <!-- Service 1 -->
+          <div class="service-card visible" data-category="facial">
+            <div class="service-image">
+              <img src="images/service-1.jpeg" alt="Limpeza de Pele Profunda">
+            </div>
+            <div class="service-content">
+              <h3>Limpeza de Pele Profunda</h3>
+              <p>Tratamento completo para remover impurezas, cravos e células mortas, deixando a pele limpa e renovada.</p>
+              <div class="service-meta">
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="service-card visible" data-category="facial">
+            <div class="service-image">
+              <img src="images/service-B.jpeg" alt="Tratamento Botox">
+            </div>
+            <div class="service-content">
+              <h3>Botox</h3>
+             <p>Procedimento indicado para suavizar rugas de expressão, promovendo um aspecto mais jovem e descansado ao rosto.</p>
+              <div class="service-meta">
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="service-card visible" data-category="body">
+            <div class="service-image">
+              <img src="images/service-3.jpeg" alt="Massagem Modeladora">
+            </div>
+            <div class="service-content">
+              <h3>Massagem Modeladora</h3>
+              <p>Técnica que ajuda a reduzir medidas, combater a celulite e melhorar o contorno corporal.</p>
+              <div class="service-meta">
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="service-card visible" data-category="body">
+            <div class="service-image">
+               <img src="images/service-2.jpeg" alt="Harmonizção Corporal">
+            </div>
+            <div class="service-content">
+              <h3>Harmonizção Corporal</h3>
+             <p>Elimine até mais de 30cm em uma única sessão <br>
+                 •Procedimento não invasivo                   <br>
+                 •Não necessita de Repouso                    <br>
+                 •Sessão única
+              </p>
+              <div class="service-meta">
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 5 -->
+          <div class="service-card visible" data-category="body">
+            <div class="service-image">
+              <img src="images/service-5.jpeg" alt="Drenagem Linfática">
+            </div>
+            <div class="service-content">
+              <h3>Drenagem Linfática</h3>
+              <p>Massagem suave que estimula o sistema linfático, reduz inchaços e elimina toxinas do corpo.</p>
+              <div class="service-meta">
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 6 -->
+          <div class="service-card visible" data-category="hair">
+            <div class="service-image">
+              <img src="images/service-6.jpeg" alt="Depilação a Cera">
+            </div>
+            <div class="service-content">
+              <h3>Depilação a Laser</h3>
+              <p>Técnica eficaz e duradoura para remoção dos pelos, que utiliza a luz do laser para enfraquecer os folículos capilares de forma segura.</p>
+              <div class="service-meta">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta">
+      <div class="container">
+        <h2>Dúvidas sobre nossos procedimentos?</h2>
+        <p>Entre em contato conosco para uma consulta de avaliação. Nossa equipe está pronta para 
+          esclarecer todas as suas dúvidas e recomendar o melhor tratamento para você.</p>
+        <a href="contact.html" class="btn btn-primary">Agendar Consulta</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- About Section -->
+        <div class="footer-about">
+          <h3>Débora Alves</h3>
+          <p>Centro de estética especializado em tratamentos faciais e corporais, 
+              com foco na saúde e beleza da pele.</p>
+          <div class="social-icons">
+             <a href="https://www.instagram.com/esteticadebora.alves?igsh=MTFybml6Z3AwazdwbA==" target="_blank" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+             <a href="https://www.facebook.com/profile.php?id=100065215474255" target="_blank" class="social-icon"><i class="fa-brands fa-facebook"></i></a>
+          </div>
+        </div>
+        
+        <!-- Contact Info -->
+        <div class="footer-contact">
+          <h3>Contato</h3>
+          <ul>
+            <li>
+              <i class="icon-map-pin"></i>
+              <span>Dr. Newton Pires, 251<br>Centro, Formiga - MG</span>
+            </li>
+            <li>
+              <i class="icon-phone"></i>
+               <span>(37) 99843-7455</span>
+            </li>
+            <li>
+              <i class="icon-mail"></i>
+                <span>clinicadeboraalves@gmail.com</span>
+            </li>
+          </ul>
+        </div>
+        
+        <!-- Hours -->
+        <div class="footer-hours">
+          <h3>Horário de Funcionamento</h3>
+          <ul>
+            <li>
+              <i class="icon-clock"></i>
+              <div>
+                <p>Segunda a Sexta</p>
+                <p>9h às 19h</p>
+              </div>
+            </li>
+            <li>
+              <i class="icon-clock"></i>
+              <div>
+                <p>Sábados</p>
+                <p>9h às 15h</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <!-- Links & Copyright -->
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">Sobre</a>
+          <a href="procedures.html">Procedimentos</a>
+          <a href="contact.html">Contato</a>
+        </div>
+        <p class="copyright">
+          &copy; <span id="current-year"></span> Débora Alves Centro Estética. Todos os direitos reservados.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    // Category tabs functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const categoryTabs = document.querySelectorAll('.category-tab');
+      const serviceCards = document.querySelectorAll('.service-card');
+      
+      categoryTabs.forEach(tab => {
+        tab.addEventListener('click', function() {
+          // Remove active class from all tabs
+          categoryTabs.forEach(t => t.classList.remove('active'));
+          
+          // Add active class to clicked tab
+          this.classList.add('active');
+          
+          // Get selected category
+          const category = this.dataset.category;
+          
+          // Show/hide services based on category
+          serviceCards.forEach(card => {
+            if (category === 'all' || card.dataset.category === category) {
+              card.classList.add('visible');
+            } else {
+              card.classList.remove('visible');
+            }
+          });
+        });
+      });
+      
+      // Service details button - show alert with more info
+      const detailsButtons = document.querySelectorAll('.service-details-btn');
+      detailsButtons.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const serviceName = this.closest('.service-card').querySelector('h3').textContent;
+        });
+      });
+    });
+  </script>
+</body>
+</html>
